@@ -1,0 +1,230 @@
+# ==============================================================================
+# 1. VARIÁVEIS E CONFIGURAÇÕES GERAIS
+# ==============================================================================
+set $mod Mod4
+set $term kitty
+set $refresh_blocks pkill -RTMIN+1 i3blocks
+
+font pango:JetBrains Mono 9
+
+# Arrastar janelas flutuantes com Mouse + $mod
+floating_modifier $mod
+tiling_drag modifier titlebar
+
+
+# ==============================================================================
+# 2. AUTOSTART (INICIALIZAÇÃO DE SERVIÇOS)
+# ==============================================================================
+# Autostart padrão XDG (.desktop)
+exec --no-startup-id dex --autostart --environment i3
+
+# Bloqueio de tela automático antes de suspender
+exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
+
+# Gerenciador de área de transferência e notificações
+exec --no-startup-id greenclip daemon
+exec --no-startup-id dunst
+
+# Terminal dedicado do Scratchpad
+exec --no-startup-id kitty --class scratchpad
+
+# Wallpaper e compositor (reiniciam de forma limpa no reload)
+exec_always --no-startup-id feh --bg-fill $HOME/Pictures/wallpaper/1.png
+exec_always --no-startup-id pkill -x picom; sleep 0.5; picom -b
+
+# Vigia de bateria em segundo plano (garante instância única sem se autoencerrar)
+exec_always --no-startup-id pkill -f '^/bin/bash .*battery_notifier\.sh'; $HOME/.config/i3/script/battery_notifier.sh
+
+
+# ==============================================================================
+# 3. TECLAS DE HARDWARE (ÁUDIO E BRILHO)
+# ==============================================================================
+# Volume (PulseAudio / PipeWire via pactl) + atualização imediata do i3blocks
+bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +10% && $refresh_blocks
+bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -10% && $refresh_blocks
+bindsym XF86AudioMute        exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_blocks
+bindsym XF86AudioMicMute     exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_blocks
+
+# Brilho da tela (brightnessctl) + atualização imediata do i3blocks
+bindsym XF86MonBrightnessUp   exec --no-startup-id brightnessctl set +5% && $refresh_blocks
+bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 5%- && $refresh_blocks
+
+
+# ==============================================================================
+# 4. APARÊNCIA, BORDAS, GAPS E REGRAS DE JANELAS
+# ==============================================================================
+# Remove barra de título e define borda limpa de 2px
+default_border pixel 2
+default_floating_border pixel 2
+
+# Espaçamentos entre janelas
+gaps inner 5
+gaps outer 5
+
+# Paleta de cores das bordas (borda, fundo, texto, indicador, borda-filha)
+client.focused          #FFFFFF #FFFFFF #000000 #FFFFFF #FFFFFF
+client.unfocused        #333333 #333333 #888888 #333333 #333333
+client.urgent           #FF0000 #FF0000 #FFFFFF #FF0000 #FF0000
+
+# Regras específicas de janelas
+for_window [class="(?i)^rofi$"] border pixel 0
+for_window [title="Yazi: .*"] floating enable
+for_window [floating class="^(?i)(?!rofi|scratchpad|kitty).*"] resize set 800 600, move position center
+for_window [class="scratchpad"] floating enable, resize set 80 ppt 85 ppt, move position center, move scratchpad
+
+# ==============================================================================
+# 5. NAVEGAÇÃO, LAYOUT E GERENCIAMENTO DE JANELAS
+# ==============================================================================
+# Fechar janela e controlar sessão do i3
+bindsym $mod+Shift+q kill
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r restart
+bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'Encerrar a sessão do i3?' -B 'Sim, sair' 'i3-msg exit'"
+
+# Mudar foco (estilo Vim adaptado para teclado PT-PT com ç)
+bindsym $mod+j focus left
+bindsym $mod+k focus down
+bindsym $mod+l focus up
+bindsym $mod+ccedilla focus right
+
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# Mover janelas
+bindsym $mod+Shift+j move left
+bindsym $mod+Shift+k move down
+bindsym $mod+Shift+l move up
+bindsym $mod+Shift+ccedilla move right
+
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# Orientação e modos de layout
+bindsym $mod+h split h
+bindsym $mod+v split v
+bindsym $mod+f fullscreen toggle
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+bindsym $mod+a focus parent
+
+# Scratchpad (gaveta flutuante sob demanda)
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+minus scratchpad show
+bindsym $mod+plus exec --no-startup-id bash -c '(pgrep -f "[k]itty --class scratchpad" >/dev/null || (kitty --class scratchpad & sleep 0.3)) && i3-msg "[class=scratchpad] scratchpad show"'
+
+# Alternar modo flutuante (floating) vs lado a lado (tiling)
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+
+# Modo de redimensionamento
+mode "resize" {
+        bindsym j resize shrink width 10 px or 10 ppt
+        bindsym k resize grow height 10 px or 10 ppt
+        bindsym l resize shrink height 10 px or 10 ppt
+        bindsym ccedilla resize grow width 10 px or 10 ppt
+
+        bindsym Left resize shrink width 10 px or 10 ppt
+        bindsym Down resize grow height 10 px or 10 ppt
+        bindsym Up resize shrink height 10 px or 10 ppt
+        bindsym Right resize grow width 10 px or 10 ppt
+
+        bindsym Return mode "default"
+        bindsym Escape mode "default"
+        bindsym $mod+r mode "default"
+}
+bindsym $mod+r mode "resize"
+
+
+# ==============================================================================
+# 6. APLICATIVOS E MENUS ROFI
+# ==============================================================================
+bindsym $mod+Return  exec $term
+bindsym $mod+Shift+w exec brave-origin-nightly
+bindsym $mod+Shift+p exec $term -e yazi
+bindsym $mod+Shift+s exec code
+
+# Lançador de apps e utilitários Rofi
+bindsym $mod+d       exec --no-startup-id env LANG=pt_BR.UTF-8 rofi -show drun
+bindsym $mod+Shift+b exec --no-startup-id rofi-bluetooth
+bindsym $mod+Shift+v exec --no-startup-id rofi -modi "clipboard:greenclip print" -show clipboard -run-command '{cmd}'
+bindsym $mod+c       exec --no-startup-id rofi -show calc -modi calc
+
+# TODO: Substituir pelo seu menu de Wi-Fi (ex: networkmanager_dmenu ou rofi-wifi-menu)
+# bindsym $mod+Shift+n exec --no-startup-id networkmanager_dmenu
+
+
+# ==============================================================================
+# 7. MÍDIA (MPV / PLAYERCTL) E SCREENSHOTS
+# ==============================================================================
+bindsym $mod+y       exec --no-startup-id mpv --no-video --shuffle 'https://music.youtube.com/playlist?list=PLF7ymCqaAe28&si=OmLNDgZeAfbOZrZr'
+bindsym $mod+Shift+y exec --no-startup-id ~/.config/rofi/applets/bin/mpv.sh
+
+bindsym $mod+period  exec --no-startup-id playerctl next
+bindsym $mod+comma   exec --no-startup-id playerctl previous
+bindsym $mod+p       exec --no-startup-id playerctl play-pause
+
+# Captura de tela (Área selecionada -> Clipboard ou Arquivo)
+bindsym Print       exec --no-startup-id "maim -s | xclip -selection clipboard -t image/png"
+bindsym Shift+Print exec --no-startup-id "mkdir -p ~/Pictures && maim -s ~/Pictures/print_$(date +%Y%m%d_%H%M%S).png"
+
+
+# ==============================================================================
+# 8. ÁREAS DE TRABALHO (WORKSPACES)
+# ==============================================================================
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
+set $ws6 "6"
+set $ws7 "7"
+set $ws8 "8"
+set $ws9 "9"
+set $ws10 "10"
+
+bindsym $mod+1 workspace number $ws1
+bindsym $mod+2 workspace number $ws2
+bindsym $mod+3 workspace number $ws3
+bindsym $mod+4 workspace number $ws4
+bindsym $mod+5 workspace number $ws5
+bindsym $mod+6 workspace number $ws6
+bindsym $mod+7 workspace number $ws7
+bindsym $mod+8 workspace number $ws8
+bindsym $mod+9 workspace number $ws9
+bindsym $mod+0 workspace number $ws10
+
+bindsym $mod+Shift+1 move container to workspace number $ws1
+bindsym $mod+Shift+2 move container to workspace number $ws2
+bindsym $mod+Shift+3 move container to workspace number $ws3
+bindsym $mod+Shift+4 move container to workspace number $ws4
+bindsym $mod+Shift+5 move container to workspace number $ws5
+bindsym $mod+Shift+6 move container to workspace number $ws6
+bindsym $mod+Shift+7 move container to workspace number $ws7
+bindsym $mod+Shift+8 move container to workspace number $ws8
+bindsym $mod+Shift+9 move container to workspace number $ws9
+bindsym $mod+Shift+0 move container to workspace number $ws10
+
+
+# ==============================================================================
+# 9. BARRA SUPERIOR (I3BAR + I3BLOCKS)
+# ==============================================================================
+bar {
+        position top
+        font pango:JetBrains Mono, Noto Color Emoji 11
+        status_command /usr/bin/i3blocks -c $HOME/.config/i3/i3blocks.conf
+        colors {
+                background #16161E
+                statusline #ffffff
+                separator  #bbbbbb
+
+                focused_workspace  #345e81 #24415a #ffffff
+                active_workspace   #345e81 #24415a #ffffff
+                inactive_workspace #16161E #16161E #FFFFFF
+                urgent_workspace   #C10004 #900000 #FFFFFF
+        }
+}

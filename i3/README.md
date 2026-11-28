@@ -1,0 +1,158 @@
+# Configuração do Ambiente i3wm & i3blocks
+
+Documentação técnica da estrutura principal do gerenciador de janelas **i3wm** e da barra de status **i3blocks** armazenados em `~/.config/i3/`, detalhando atalhos, serviços de inicialização, regras de janelas e blocos de telemetria.
+
+---
+
+## Estrutura de Diretórios
+
+```text
+~/.config/i3/
+├── config           # Configuração principal do i3wm (atalhos, autostart, layout e bar)
+├── i3blocks.conf    # Definição dos módulos, intervalos e sinais da barra superior
+├── README.md        # Esta documentação geral do ambiente
+└── script/          # Scripts auxiliares e daemons (ver script/README.md)
+    ├── battery_notifier.sh
+    ├── battery.sh
+    ├── bluetooth_bar.sh
+    ├── network.sh
+    ├── README.md
+    └── weather.sh
+```
+
+---
+
+## Índice
+
+1. [`config` — Gerenciador de Janelas i3wm](#1-config--gerenciador-de-janelas-i3wm)
+   * [Variáveis e Autostart](#variáveis-e-autostart)
+   * [Aparência e Regras de Janelas](#aparência-e-regras-de-janelas)
+   * [Mapa de Atalhos (Keybindings)](#mapa-de-atalhos-keybindings)
+2. [`i3blocks.conf` — Barra de Status](#2-i3blocksconf--barra-de-status)
+   * [Blocos Contextuais (Dinâmicos)](#blocos-contextuais-dinâmicos)
+   * [Blocos de Hardware, Telemetria e Clima](#blocos-de-hardware-telemetria-e-clima)
+3. [Manutenção e Recarregamento](#3-manutenção-e-recarregamento)
+
+---
+
+## 1. `config` — Gerenciador de Janelas i3wm
+
+* **Localização:** `~/.config/i3/config`
+* **Dependências principais:** `i3-wm`, `i3blocks`, `i3lock`, `kitty`, `rofi`, `picom`, `feh`, `dunst`, `greenclip`, `xss-lock`, `dex`, `maim`, `xclip`, `playerctl`, `pactl`, `brightnessctl`
+
+### Variáveis e Autostart
+
+* **Tecla Modificadora (`$mod`):** `Mod4` (Tecla Super / Windows).
+* **Terminal Padrão (`$term`):** `kitty`.
+* **Sinal de Atualização (`$refresh_blocks`):** `pkill -RTMIN+1 i3blocks` (usado para atualizar brilho e volume instantaneamente sem polling contínuo).
+* **Serviços Iniciados no Boot (`exec`):**
+  * `dex`: Executa entradas `.desktop` padrão do XDG.
+  * `xss-lock` + `i3lock`: Bloqueio automático de tela antes de suspender o sistema.
+  * `greenclip daemon`: Histórico da área de transferência.
+  * `dunst`: Daemon de notificações.
+  * `kitty --class scratchpad`: Terminal dedicado oculto em segundo plano para uso sob demanda.
+* **Serviços Reiniciados no Reload (`exec_always`):**
+  * `feh`: Define o papel de parede (`~/Pictures/wallpaper/1.png`).
+  * `picom`: Reinicia o compositor de transparência e sombras de forma limpa.
+  * `battery_notifier.sh`: Garante instância única do vigia de bateria em segundo plano.
+
+### Aparência e Regras de Janelas
+
+* **Bordas e Espaçamentos:** Bordas limpas de `2px` (`default_border pixel 2`) sem barra de título e `gaps inner/outer` de `5px`.
+* **Paleta de Bordas:** Foco ativo em branco puro (`#FFFFFF`), inativo em cinza escuro (`#333333`) e urgente em vermelho (`#FF0000`).
+* **Regras Específicas (`for_window`):**
+  * `rofi`: Remove bordas (`border pixel 0`).
+  * `Yazi: .*`: Abre em modo flutuante automaticamente.
+  * Janelas flutuantes gerais (exceto `rofi`, `scratchpad` e `kitty`): Redimensiona para `800x600` e centraliza na tela.
+  * `scratchpad`: Abre em modo flutuante com `80% × 85%` da tela (`80 ppt 85 ppt`), centralizado e enviado para o scratchpad.
+
+### Mapa de Atalhos (Keybindings)
+
+#### Sessão, Scratchpad e Gerenciamento de Janelas
+
+| Atalho | Ação |
+| :--- | :--- |
+| `$mod + Shift + q` | Fecha a janela em foco (`kill`) |
+| `$mod + Shift + c` | Recarrega o arquivo de configuração (`reload`) |
+| `$mod + Shift + r` | Reinicia o i3 no local (`restart`) |
+| `$mod + Shift + e` | Exibe confirmação para encerrar a sessão (`i3-nagbar`) |
+| `$mod + j / k / l / ç` | Move o foco (Esquerda / Baixo / Cima / Direita — layout PT-PT) |
+| `$mod + Shift + j / k / l / ç` | Move a janela na direção correspondente |
+| `$mod + h` / `$mod + v` | Divide o container na horizontal / vertical |
+| `$mod + f` | Alterna modo tela cheia (`fullscreen`) |
+| `$mod + s / w / e` | Alterna layout: `stacking` / `tabbed` / `toggle split` |
+| `$mod + Shift + -` | Envia qualquer janela em foco para o scratchpad |
+| `$mod + -` | Alterna ciclicamente entre todas as janelas ocultas no scratchpad |
+| `$mod + +` | Alterna exclusivamente o terminal dedicado `kitty --class scratchpad` |
+| `$mod + Shift + Space` | Alterna janela entre flutuante (`floating`) e lado a lado (`tiling`) |
+| `$mod + Space` | Alterna o foco entre a camada flutuante e a camada lado a lado |
+| `$mod + r` | Entra no modo de redimensionamento (`resize` com `j/k/l/ç` ou setas) |
+| `$mod + 1..0` | Alterna para o workspace `1` a `10` (`$mod + Shift + 1..0` move a janela) |
+
+#### Aplicativos, Rofi, Mídia e Capturas
+
+| Atalho | Ação |
+| :--- | :--- |
+| `$mod + Return` | Abre o terminal (`kitty`) |
+| `$mod + Shift + w` | Abre o navegador (`brave-origin-nightly`) |
+| `$mod + Shift + p` | Abre o gerenciador de arquivos `yazi` no terminal |
+| `$mod + Shift + s` | Abre o editor (`code`) |
+| `$mod + d` | Lançador de aplicativos (`rofi -show drun`) |
+| `$mod + Shift + b` | Gerenciador Bluetooth (`rofi-bluetooth`) |
+| `$mod + Shift + v` | Histórico do clipboard (`rofi` + `greenclip`) |
+| `$mod + c` | Calculadora rápida (`rofi -show calc`) |
+| `$mod + y` | Toca playlist do YouTube Music em modo áudio aleatório via `mpv` |
+| `$mod + Shift + y` | Abre o applet Rofi de controle do `mpv` |
+| `$mod + p` / `.` / `,` | Play-Pause / Próxima / Anterior via `playerctl` |
+| `Print` | Seleciona área da tela e copia para o clipboard (`maim` + `xclip`) |
+| `Shift + Print` | Seleciona área da tela e salva em `~/Pictures/print_YYYYMMDD_HHMMSS.png` |
+| `XF86Audio*` / `XF86MonBrightness*` | Ajusta volume (`±10%`), mudo e brilho (`±5%`) com atualização imediata na barra |
+
+---
+
+## 2. `i3blocks.conf` — Barra de Status
+
+* **Localização:** `~/.config/i3/i3blocks.conf`
+* **Configuração Global:** Separadores ativos (`separator=true`), largura de `15px` entre blocos e suporte a formatação Pango (`markup=pango`).
+* **Fonte da Barra:** `JetBrains Mono, Noto Color Emoji 11` (fundo `#16161E`).
+
+### Blocos Contextuais (Dinâmicos)
+
+Estes blocos permanecem ocultos na barra quando inativos para evitar ruído visual:
+
+* **`[music]` (`interval=3`):** Exibe artista e título truncados via `playerctl` (`🎵 Artista - Título`) apenas quando há mídia em reprodução.
+* **`[capslock]` (`interval=2`):** Exibe o alerta destacado `CAPS` (`#E0AF68`) apenas quando o Caps Lock está ativado.
+* **`[containers]` (`interval=15`):** Consulta `docker ps -q` e exibe `🐳 <qtd>` apenas quando há containers ativos em execução.
+
+### Blocos de Hardware, Telemetria e Clima
+
+| Bloco | Atualização | Funcionamento e Interações |
+| :--- | :--- | :--- |
+| **`[bright]`** | `once` + `signal=1` | Lê o percentual de brilho via `brightnessctl -m`. |
+| **`[bluetooth]`** | `interval=15` | Executa `script/bluetooth_bar.sh` para exibir estado do Bluetooth e bateria do dispositivo conectado. |
+| **`[volume]`** | `once` + `signal=1` | Lê o volume do sink padrão (`pactl`) ou exibe `MUTE`. **Clique esquerdo:** abre `pavucontrol`; **Clique direito:** alterna mudo. |
+| **`[battery]`** | `interval=60` + `signal=1` | Executa `script/battery.sh` (integrado ao `battery_notifier.sh` e regra `udev`). |
+| **`[network]`** | `interval=10` | Executa `script/network.sh` para exibir SSID/sinal Wi-Fi, `Wired`, VPN (`🔒`) ou `Disconnected`. |
+| **`[temp]`** | `interval=10` | Lê a temperatura da CPU via `sensors` (`Package id 0` / `Tctl` / `Core 0` / `temp1`), destacando em vermelho (`#FF5555`) a partir de `80°C`. |
+| **`[cpu_usage]`** | `interval=5` | Calcula o percentual de uso de CPU diretamente de `/proc/stat`. |
+| **`[memory]`** | `interval=5` | Exibe RAM usada em GB e percentual via `free -m` (alerta vermelho acima de `80%`). **Clique esquerdo:** abre `htop` no `kitty`. |
+| **`[disk]`** | `interval=300` | Mostra espaço usado/total e percentual da partição raiz `/` via `df -h`. |
+| **`[weather]`** | `interval=900` | Executa `script/weather.sh` para exibir ícone e temperatura atual de Torres Vedras (Open-Meteo). |
+| **`[time]`** | `interval=15` | Exibe dia da semana abreviado em português, data e hora (`LC_TIME=pt_PT.UTF-8`). |
+
+---
+
+## 3. Manutenção e Recarregamento
+
+Para aplicar alterações feitas em qualquer arquivo desta pasta:
+
+```bash
+# Validar a sintaxe do i3 antes de recarregar
+i3 -C
+
+# Testar um bloco específico do i3blocks isoladamente no terminal
+i3blocks -c ~/.config/i3/i3blocks.conf -o memory
+```
+
+* **Recarregar apenas o `config` sem reiniciar a barra:** `$mod + Shift + c` * **Reiniciar completamente o `i3` e o `i3blocks`:** `$mod + Shift + r`
+* **Documentação detalhada dos scripts internos:** Consulte [`script/README.md`](./script/README.md).

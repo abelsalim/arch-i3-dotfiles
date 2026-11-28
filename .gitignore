@@ -1,0 +1,26 @@
+# Histórico e sessões
+.zsh_history
+*.zwc
+.zcompdump*
+.lesshst
+.viminfo
+
+# Caches e temporários
+.cache/
+greenclip.history
+*.log
+*.tmp
+*.swp
+*~
+
+# Neovim (plugins e estado local)
+nvim/plugin/
+nvim/.netrwhist
+nvim/spell/*.spl
+
+# Segredos e chaves
+.env
+*.pem
+*.key
+id_rsa*
+id_ed25519*
