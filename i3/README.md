@@ -98,7 +98,6 @@ Documentação técnica da estrutura principal do gerenciador de janelas **i3wm*
 | `$mod + Shift + p` | Abre o gerenciador de arquivos `yazi` no terminal |
 | `$mod + Shift + s` | Abre o editor (`code`) |
 | `$mod + d` | Lançador de aplicativos (`rofi -show drun`) |
-| `$mod + Shift + b` | Gerenciador Bluetooth (`rofi-bluetooth`) |
 | `$mod + Shift + v` | Histórico do clipboard (`rofi` + `greenclip`) |
 | `$mod + c` | Calculadora rápida (`rofi -show calc`) |
 | `$mod + y` | Toca playlist do YouTube Music em modo áudio aleatório via `mpv` |

@@ -150,7 +150,6 @@ bindsym $mod+Shift+s exec code
 
 # Lançador de apps e utilitários Rofi
 bindsym $mod+d       exec --no-startup-id env LANG=pt_BR.UTF-8 rofi -show drun
-bindsym $mod+Shift+b exec --no-startup-id rofi-bluetooth
 bindsym $mod+Shift+v exec --no-startup-id rofi -modi "clipboard:greenclip print" -show clipboard -run-command '{cmd}'
 bindsym $mod+c       exec --no-startup-id rofi -show calc -modi calc
 
