@@ -1,9 +1,14 @@
-# Pomodoro (padrão: 25m se chamado sem argumento)
+# Inicia temporizador visual Pomodoro no terminal
+# Uso: pomodoro [duração]
+# Exemplo: pomodoro 25m  (padrão: 25m; aceita 50m, 1h30m, 90s)
+# Dependência: termdown
 pomodoro() {
     termdown "${1:-25m}" -b -c 5 -T "Pomodoro" -t "Descanso!"
 }
 
-# Remove bytecode Python ignorando .git, .venv e node_modules
+# Remove recursivamente cache e bytecode Python (.pyc, .pyo, __pycache__)
+# Uso: pyclean
+# Detalhes: Ignora .git, .venv, venv e node_modules a partir do diretório atual.
 pyclean() {
     find . \
         \( -name ".git" -o -name ".venv" -o -name "venv" -o -name "node_modules" \) -prune -o \
@@ -11,7 +16,10 @@ pyclean() {
         \( -type f \( -name "*.py[co]" -o -name "*.py~" \) -delete \)
 }
 
-# Bluetooth interativo via fzf
+# Gerenciador interativo de dispositivos Bluetooth via fzf
+# Uso: bt [scan | off]
+# Atalhos no menu: Enter (Conectar/Parear) | Ctrl-S (Scan 6s) | Ctrl-R (Pareados) | Ctrl-T (Trust) | Ctrl-X (Remover)
+# Exemplo: bt scan  (liga o adaptador e busca novos dispositivos por 6 segundos)
 bt() {
     if [[ "$1" == "off" ]]; then
         bluetoothctl devices Connected | awk '{print $2}' | xargs -r -n1 bluetoothctl disconnect
@@ -75,21 +83,27 @@ bt() {
     esac
 }
 
-# Busca arquivos (respeitando .gitignore) com preview lateral e abre no Neovim
+# Busca arquivos ocultos/projeto via ripgrep com preview (bat) e abre no Neovim
+# Uso: vf
+# Detalhes: Respeita .gitignore e ~/.rgignore; exibe as primeiras 200 linhas no painel lateral.
 vf() {
     local file
     file=$(rg --files --hidden --glob '!.git/*' | \
         fzf --preview 'bat --style=numbers --color=always --line-range :200 {}') && nvim "$file"
 }
 
-# Inspeciona serviços systemd (usa --plain para não quebrar com serviços failed marcados com ●)
+# Inspeciona serviços do systemd com status colorido em tempo real no preview
+# Uso: sys [--user]
+# Exemplo: sys --user  (lista apenas serviços da sessão do usuário)
 sys() {
     systemctl list-units --type=service --all --no-legend --plain "$@" | \
         awk '{print $1}' | \
         fzf --preview "SYSTEMD_COLORS=1 systemctl status $* {}"
 }
 
-# Abre shell interativo em container Docker em execução (prefere bash, fallback para sh)
+# Abre shell interativo (bash ou sh) dentro de um container Docker ativo
+# Uso: dsh
+# Detalhes: Lista apenas containers em execução e conecta via 'docker exec -it'.
 dsh() {
     local list cid
     list=$(docker ps --format "table {{.ID}}\t{{.Names}}\t{{.Image}}")
@@ -101,7 +115,10 @@ dsh() {
     [[ -n "$cid" ]] && docker exec -it "$cid" sh -c 'command -v bash >/dev/null && exec bash || exec sh'
 }
 
-# Busca conteúdo em tempo real (rg + fzf + bat) e abre na linha exata no Neovim
+# Busca conteúdo de arquivos em tempo real (rg + fzf) e abre na linha exata no Neovim
+# Uso: fif [termo inicial]
+# Atalhos: Ctrl-D/U (rolar preview) | Enter (abrir arquivo no Neovim na linha destacada)
+# Exemplo: fif def.*compute
 fif() {
     local match file line
     local rg_cmd="rg --line-number --no-heading --color=always --smart-case --hidden --glob '!.git/*'"
@@ -121,10 +138,56 @@ fif() {
     nvim "+${line}" "$file"
 }
 
-# Encerra processos do usuário (padrão: SIGTERM/15; use "fkill 9" para SIGKILL)
+# Encerra processos do usuário ordenados por consumo de CPU (suporta seleção múltipla)
+# Uso: fkill [sinal]
+# Atalhos: Tab (marcar múltiplos processos) | Enter (enviar sinal)
+# Exemplo: fkill 9  (envia SIGKILL; padrão sem argumento: SIGTERM/15)
 fkill() {
     local sig="${1:-15}"
     ps -u "$USER" -o pid,%cpu,%mem,args --sort=-%cpu | \
         fzf --header-lines=1 --multi --prompt="Kill (-$sig) > " | \
         awk '{print $1}' | xargs -r kill "-$sig"
+}
+
+# Catálogo interativo de funções customizadas do Zsh com ajuda detalhada no preview
+# Uso: fn
+# Atalhos: Enter (preenche comando no prompt para editar/executar) | Ctrl-D/U (rolar ajuda)
+# Detalhes: Lê funções de ~/.zsh/config/functions.zsh e ~/.zsh/config/odoo.zsh.
+fn() {
+    local dir="$HOME/.zsh/config"
+    local selected func
+
+    selected=$(awk '
+        /^# / {
+            if (desc == "") desc = substr($0, 3)
+            next
+        }
+        /^[a-zA-Z0-9_-]+\(\)[[:space:]]*\{/ {
+            name = $1
+            sub(/\(\).*/, "", name)
+            printf "%-14s │ %s\n", name, (desc != "" ? desc : "Sem descrição")
+            desc = ""
+            next
+        }
+        !/^[[:space:]]*$/ { desc = "" }
+    ' "$dir"/functions.zsh "$dir"/odoo.zsh 2>/dev/null | \
+        fzf --height=55% --layout=reverse --border \
+            --prompt="Funções Zsh > " \
+            --header="Enter: Preencher comando no terminal | Ctrl-D/U: Rolar help" \
+            --bind 'ctrl-d:preview-half-page-down,ctrl-u:preview-half-page-up' \
+            --preview "awk -v target={1} '
+                /^# / { comment = (comment == \"\" ? \$0 : comment \"\n\" \$0); next }
+                \$0 ~ \"^\" target \"\\\\(\\\\)\\\\s*\\\\{\" {
+                    if (comment != \"\") print comment
+                    printing = 1
+                }
+                printing { print }
+                printing && /^}/ { exit }
+                !/^[[:space:]]*$/ && !printing { comment = \"\" }
+            ' \"$dir\"/functions.zsh \"$dir\"/odoo.zsh | bat --style=plain --color=always --language=zsh" \
+            --preview-window="right:60%:wrap")
+
+    [[ -z "$selected" ]] && return
+    func="${selected%% *}"
+    print -z "$func "
 }
