@@ -21,6 +21,14 @@
   (typed_default_parameter
     name: (identifier) @variable.parameter))
 
+; args e kwargs em laranja
+(parameters
+  (list_splat_pattern
+    (identifier) @variable.parameter))
+(parameters
+  (dictionary_splat_pattern
+    (identifier) @variable.parameter))
+
 ; Setinha de retorno (->) tratada como delimitador branco
 "->" @punctuation.delimiter
 

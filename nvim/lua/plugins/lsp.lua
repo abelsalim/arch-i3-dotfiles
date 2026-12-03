@@ -42,6 +42,13 @@ return {
 
       -- Ativa explicitamente lua_ls (pyright continua bloqueado)
       vim.lsp.enable("lua_ls")
+
+      -- Atalho LSP (gd não é mapeado nativamente no Neovim 0.11)
+      vim.api.nvim_create_autocmd("LspAttach", {
+        callback = function(args)
+          vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = args.buf, desc = "Ir para definição (LSP)" })
+        end,
+      })
     end,
   },
 
