@@ -9,8 +9,9 @@ Documentação técnica detalhada dos scripts auxiliares armazenados em `~/.conf
 1. [`battery_notifier.sh`](#1-battery_notifiersh) — Vigia em segundo plano e alertas de bateria
 2. [`battery.sh`](#2-batterysh) — Formatação visual da bateria no `i3blocks` e integração `udev`
 3. [`bluetooth_bar.sh`](#3-bluetooth_barsh) — Status e bateria de dispositivos Bluetooth
-4. [`network.sh`](#4-networksh) — Status de conectividade, sinal Wi-Fi e ações de rede
-5. [`weather.sh`](#5-weathersh) — Clima e temperatura local (Torres Vedras)
+4. [`fans.sh`](#4-fanssh) — Rotação atual dos coolers CPU/GPU (Acer Nitro / NBFC)
+5. [`network.sh`](#5-networksh) — Status de conectividade, sinal Wi-Fi e ações de rede
+6. [`weather.sh`](#6-weathersh) — Clima e temperatura local (Torres Vedras)
 
 ---
 
@@ -78,7 +79,18 @@ Consulta o daemon BlueZ via `bluetoothctl` para exibir o estado do adaptador e d
 
 ---
 
-## 4. `network.sh`
+## 4. `fans.sh`
+* **Status:** Revisado e ativo
+* **Execução:** Periódica pelo `i3blocks` (`interval=10`) e interativa via clique (`$BLOCK_BUTTON`)
+* **Dependências:** `nbfc-linux` (AUR), `rofi`, `nerd-fonts`
+
+### Funcionamento
+Consulta `nbfc status -a` e extrai o percentual de rotação de `Fan #0` (CPU) e `Fan #1` (GPU) (`Current Fan Speed` em modo automático ou `Target Fan Speed` imediato em modo manual), exibindo `󰈐 <CPU>%/<GPU>%` (com destaque em `#E0AF68` quando alguma ventoinha atinge `>= 85%`). Caso o `nbfc_service` esteja inativo, encerra sem saída para ocultar o bloco da barra.
+* **Clique esquerdo (`1`):** Abre o applet Rofi `~/.config/rofi/applets/bin/fan.sh`.
+
+---
+
+## 5. `network.sh`
 * **Status:** Revisado e ativo
 * **Execução:** Periódica pelo `i3blocks` (`interval=10`) e interativa via clique (`$BLOCK_BUTTON`)
 * **Dependências:** `networkmanager` (`nmcli`, `nmtui`), `iproute2` (`ip`), `xclip`, `libnotify` (`notify-send`), `dunst`, `kitty`
@@ -96,7 +108,7 @@ Consulta o estado real das interfaces em uma única chamada (`nmcli -t -f STATE,
 
 ---
 
-## 5. `weather.sh`
+## 6. `weather.sh`
 * **Status:** Revisado e ativo
 * **Execução:** Periódica pelo `i3blocks` (`interval=900`)
 * **Dependências:** `curl`, `python3`, `noto-fonts-emoji`
