@@ -98,7 +98,7 @@ Consulta o estado real das interfaces em uma única chamada (`nmcli -t -f STATE,
 
 ## 5. `weather.sh`
 * **Status:** Revisado e ativo
-* **Execução:** Periódica pelo `i3blocks` (`interval=3600`)
+* **Execução:** Periódica pelo `i3blocks` (`interval=900`)
 * **Dependências:** `curl`, `python3`, `noto-fonts-emoji`
 
 ### Funcionamento

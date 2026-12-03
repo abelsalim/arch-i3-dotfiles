@@ -1,0 +1,12 @@
+/**
+ * Paleta: Monokai Pro Classic (sincronizada com Kitty e Neovim)
+ **/
+
+* {
+    background:     #1E1E1EFF;
+    background-alt: #272822FF;
+    foreground:     #FDFFF1FF;
+    selected:       #F92672FF;
+    active:         #A6E22EFF;
+    urgent:         #FD971FFF;
+}
