@@ -227,3 +227,6 @@ bar {
                 urgent_workspace   #C10004 #900000 #FFFFFF
         }
 }
+
+# Controle de coolers Acer Nitro (tecla NitroSense remapeada via hwdb para F13)
+bindsym XF86Launch3 exec --no-startup-id ~/.config/rofi/applets/bin/fan.sh

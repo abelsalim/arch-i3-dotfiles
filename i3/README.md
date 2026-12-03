@@ -1,6 +1,6 @@
 # Configuração do Ambiente i3wm & i3blocks
 
-Documentação técnica da estrutura principal do gerenciador de janelas **i3wm** e da barra de status **i3blocks** armazenados em `~/.config/i3/`, detalhando atalhos, serviços de inicialização, regras de janelas e blocos de telemetria.
+Documentação técnica da estrutura principal do gerenciador de janelas **i3wm** e da barra de status **i3blocks** armazenados em `~/.config/i3/`, detalhando atalhos, serviços de inicialização, regras de janelas, blocos de telemetria e configurações específicas de hardware.
 
 ---
 
@@ -32,13 +32,14 @@ Documentação técnica da estrutura principal do gerenciador de janelas **i3wm*
    * [Blocos Contextuais (Dinâmicos)](#blocos-contextuais-dinâmicos)
    * [Blocos de Hardware, Telemetria e Clima](#blocos-de-hardware-telemetria-e-clima)
 3. [Manutenção e Recarregamento](#3-manutenção-e-recarregamento)
+4. [Setup Específico de Máquina — Acer Nitro AN515-54](#4-setup-específico-de-máquina--acer-nitro-an515-54)
 
 ---
 
 ## 1. `config` — Gerenciador de Janelas i3wm
 
 * **Localização:** `~/.config/i3/config`
-* **Dependências principais:** `i3-wm`, `i3blocks`, `i3lock`, `kitty`, `rofi`, `picom`, `feh`, `dunst`, `greenclip`, `xss-lock`, `dex`, `maim`, `xclip`, `playerctl`, `pactl`, `brightnessctl`
+* **Dependências principais:** `i3-wm`, `i3blocks`, `i3lock`, `kitty`, `rofi`, `picom`, `feh`, `dunst`, `greenclip`, `xss-lock`, `dex`, `maim`, `xclip`, `playerctl`, `pactl`, `brightnessctl`, `nbfc-linux` (AUR)
 
 ### Variáveis e Autostart
 
@@ -100,6 +101,7 @@ Documentação técnica da estrutura principal do gerenciador de janelas **i3wm*
 | `$mod + d` | Lançador de aplicativos (`rofi -show drun`) |
 | `$mod + Shift + v` | Histórico do clipboard (`rofi` + `greenclip`) |
 | `$mod + c` | Calculadora rápida (`rofi -show calc`) |
+| `XF86Launch3` (Tecla NitroSense) | Abre o applet Rofi de controle dos coolers (`~/.config/rofi/applets/bin/fan.sh`) |
 | `$mod + y` | Toca playlist do YouTube Music em modo áudio aleatório via `mpv` |
 | `$mod + Shift + y` | Abre o applet Rofi de controle do `mpv` |
 | `$mod + p` / `.` / `,` | Play-Pause / Próxima / Anterior via `playerctl` |
@@ -153,5 +155,50 @@ i3 -C
 i3blocks -c ~/.config/i3/i3blocks.conf -o memory
 ```
 
-* **Recarregar apenas o `config` sem reiniciar a barra:** `$mod + Shift + c` * **Reiniciar completamente o `i3` e o `i3blocks`:** `$mod + Shift + r`
+* **Recarregar apenas o `config` sem reiniciar a barra:** `$mod + Shift + c`
+* **Reiniciar completamente o `i3` e o `i3blocks`:** `$mod + Shift + r`
 * **Documentação detalhada dos scripts internos:** Consulte [`script/README.md`](./script/README.md).
+
+---
+
+## 4. Setup Específico de Máquina — Acer Nitro AN515-54
+
+Passos fora dos dotfiles (`/etc` e serviços do sistema) necessários para reativar o controle dos coolers (`Fan #0` CPU e `Fan #1` GPU) e a tecla física dedicada **NitroSense ("N")** após uma instalação limpa do Arch Linux neste notebook:
+
+1. **Instalar e ativar o controlador NBFC (`nbfc-linux` via AUR):**
+
+   ```bash
+   yay -S nbfc-linux
+   sudo nbfc update
+   sudo nbfc config -a "Acer Nitro AN515-54"
+   sudo systemctl enable --now nbfc_service
+   ```
+
+2. **Liberar `nbfc set` sem senha no `sudoers` (para o applet Rofi):**
+
+   ```bash
+   echo "$USER ALL=(root) NOPASSWD: $(command -v nbfc) set *" | sudo tee /etc/sudoers.d/nbfc-fan > /dev/null
+   sudo chmod 0440 /etc/sudoers.d/nbfc-fan
+   sudo visudo -cf /etc/sudoers.d/nbfc-fan
+   ```
+
+3. **Remapear o scancode `0xf5` da tecla NitroSense para `prog3` (`XF86Launch3` no X11):**
+
+   *(No AN515-54, a tecla "N" envia `MSC_SCAN f5` / `KEY_PRESENTATION` código evdev `425`, invisível para o X11 até ser remapeada pelo `hwdb`)*
+
+   ```bash
+   sudo tee /etc/udev/hwdb.d/90-acer-nitrosense.hwdb > /dev/null << 'EOF'
+   evdev:name:AT Translated Set 2 keyboard:*
+    KEYBOARD_KEY_f5=prog3
+   EOF
+
+   sudo systemd-hwdb update && sudo udevadm trigger --subsystem-match=input
+   ```
+
+4. **Validar o mapeamento e o serviço após aplicar:**
+
+   ```bash
+   xmodmap -pke | grep -w 210 && nbfc status -a && i3-msg reload
+   ```
+
+   *(Saída esperada: `keycode 210 = XF86Launch3 NoSymbol XF86Launch3` e leitura ativa das temperaturas/ventoinhas).*

@@ -25,6 +25,8 @@ Cada módulo possui seu próprio `README.md` detalhando arquitetura, dependênci
      curl tar unzip xclip playerctl bluez-utils \
      lua-language-server ttf-jetbrains-mono-nerd
    
+   
+   
    ```
 
 2. **Instale o Oh My Zsh (caso esteja em uma máquina nova):**
@@ -38,6 +40,8 @@ Cada módulo possui seu próprio `README.md` detalhando arquitetura, dependênci
    ```
    git clone -b main https://github.com/abelsalim/arch-i3-dotfiles.git ~/code/arch-i3-dotfiles
    cd ~/code/arch-i3-dotfiles
+   
+   
    
    ```
 
@@ -58,12 +62,16 @@ Cada módulo possui seu próprio `README.md` detalhando arquitetura, dependênci
      ln -s ~/code/arch-i3-dotfiles/zsh/$item ~/$item
    done
    
+   
+   
    ```
 
 3. **Inicialize os plugins e parsers do Neovim:**
 
    ```
    nvim --headless "+Lazy! restore" "+TSInstallSync python lua vim vimdoc sql" +qa
+   
+   
    
    ```
 
