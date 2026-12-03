@@ -1,0 +1,63 @@
+// Place your key bindings in this file to override the defaultsauto[]
+[
+    {
+        "key": "alt+d",
+        "command": "editor.action.duplicateSelection"
+    },
+    {
+        "key": "ctrl+shift+j",
+        "command": "workbench.action.toggleMaximizedPanel"
+    },
+    {
+        "key": "ctrl+q",
+        "command": "workbench.action.quit"
+    },
+    {
+        "key": "ctrl+q",
+        "command": "-workbench.action.quit"
+    },
+    {
+        "key": "ctrl+0",
+        "command": "-workbench.action.focusSideBar"
+    },
+    {
+        "key": "ctrl+escape",
+        "command": "workbench.action.quickOpenView"
+    },
+    {
+        "key": "ctrl+shift+space",
+        "command": "workbench.action.toggleSidebarVisibility"
+    },
+    {
+        "key": "ctrl+b",
+        "command": "-workbench.action.toggleSidebarVisibility"
+    },
+    {
+        "key": "ctrl+alt+b",
+        "command": "-workbench.action.toggleAuxiliaryBar"
+    },
+    {
+        "key": "ctrl+shift+r",
+        "command": "opensshremotes.openEmptyWindow"
+    },
+    {
+        "key": "alt+a alt+s",
+        "command": "workbench.action.toggleStatusbarVisibility"
+    },
+    {
+        "key": "alt+e alt+a",
+        "command": "workbench.action.terminal.moveToEditor"
+    },
+    {
+        "key": "alt+i alt+p",
+        "command": "workbench.action.terminal.moveToTerminalPanel"
+    },
+    {
+        "key": "alt+n alt+w",
+        "command": "workbench.action.terminal.moveIntoNewWindow"
+    },
+    {
+        "key": "ctrl+alt+j",
+        "command": "workbench.action.createTerminalEditor"
+    }
+]

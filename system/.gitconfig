@@ -1,0 +1,7 @@
+[user]
+	name = abelsalim
+	email = abelsalim@proton.me
+[core]
+	editor = nvim
+[init]
+	defaultBranch = main

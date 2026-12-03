@@ -1,0 +1,32 @@
+[global]
+    font = JetBrains Mono 10
+    width = 300
+    height = 150
+    origin = top-right
+    offset = 20x20
+    corner_radius = 10
+    padding = 8
+    frame_width = 2
+
+    background = "#16161E"
+    foreground = "#FFFFFF"
+    frame_color = "#345e81"
+    separator_color = "#345e81"
+
+[urgency_low]
+    background = "#16161E"
+    foreground = "#FFFFFF"
+    frame_color = "#345e81"
+    timeout = 5
+
+[urgency_normal]
+    background = "#16161E"
+    foreground = "#FFFFFF"
+    frame_color = "#345e81"
+    timeout = 10
+
+[urgency_critical]
+    background = "#16161E"
+    foreground = "#FFFFFF"
+    frame_color = "#C10004"
+    timeout = 0

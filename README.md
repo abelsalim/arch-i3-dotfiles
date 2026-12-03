@@ -12,7 +12,8 @@ Cada módulo possui seu próprio `README.md` detalhando arquitetura, dependênci
 | **Rofi** | `~/.config/rofi/` | Lançador de aplicações (`type-1`) e applets de mídia/coolers (`mpv.sh`, `fan.sh`) em paleta Monokai Pro | [`rofi/README.md`](./rofi/README.md) | 
 | **Kitty** | `~/.config/kitty/` | Terminal acelerado por GPU com fonte `JetBrains Mono` e paleta ANSI sincronizada ao Monokai Pro | [`kitty/README.md`](./kitty/README.md) | 
 | **Neovim** | `~/.config/nvim/` | Configuração modular em Lua (Neovim 0.11+) com `lazy.nvim`, Treesitter (`Monokai Extended`), LSP e terminal flutuante | [`nvim/README.md`](./nvim/README.md) | 
-| **Zsh** | `~/` e `~/.zsh/` | Aliases, funções utilitárias, fluxos de trabalho Python/Odoo e `.rgignore` | [`zsh/README.md`](./zsh/README.md) | 
+| **Zsh** | `~/` e `~/.zsh/` | Aliases, funções utilitárias, fluxos de trabalho Python/Odoo e `.rgignore` | [`zsh/README.md`](./zsh/README.md) |
+| **System** | `~/`, `~/.config/` e `~/Pictures/` | `.xinitrc`, `.gitconfig`, `dunst`, `greenclip`, `wallpaper`, `htop` e VS Code | [`system/README.md`](./system/README.md) | 
 
 ## Requisitos no Arch Linux
 
@@ -29,7 +30,21 @@ Cada módulo possui seu próprio `README.md` detalhando arquitetura, dependênci
    
    ```
 
-2. **Instale o Oh My Zsh (caso esteja em uma máquina nova):**
+2. **Instale o helper AUR (`yay`):**
+
+   ```bash
+   git clone [https://aur.archlinux.org/yay-bin.git](https://aur.archlinux.org/yay-bin.git) /tmp/yay-bin && \
+   (cd /tmp/yay-bin && makepkg -si --noconfirm) && \
+   rm -rf /tmp/yay-bin
+   ```
+
+3. **Instale os pacotes AUR:**
+
+   ```bash
+   yay -S --needed rofi-greenclip nbfc-linux visual-studio-code-bin brave-nightly-bin
+   ```
+
+4. **Instale o Oh My Zsh (caso esteja em uma máquina nova):**
 
    Siga as instruções de instalação disponíveis no [site oficial do Oh My Zsh](https://ohmyz.sh/).
 
