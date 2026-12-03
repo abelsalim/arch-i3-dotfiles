@@ -117,8 +117,8 @@ Consulta o estado real das interfaces em uma única chamada (`nmcli -t -f STATE,
 Consulta a API pública do **Open-Meteo** (sem necessidade de chave de API) para as coordenadas de **Torres Vedras, Portugal** (`latitude=39.0911`, `longitude=-9.2586`) e processa o JSON retornado via `python3`:
 * **Extração e Arredondamento:** Lê `current_weather.temperature` e arredonda para o inteiro mais próximo (`round()`).
 * **Mapeamento de Condições (Código WMO `weathercode`):**
-  * `0` (Céu limpo): `☀️`
-  * `1, 2, 3` (Parcialmente nublado): `⛅`
+  * `0` (Céu limpo): `☀️` (dia) / `🌙` (noite, via `is_day`)
+  * `1, 2, 3` (Parcialmente nublado): `⛅` (dia) / `☁️` (noite)
   * `45, 48` (Nevoeiro): `🌫️`
   * `51, 53, 55, 61, 63, 65, 80, 81, 82` (Chuvisco / Chuva): `🌧️`
   * `>= 95` (Trovoada): `⛈️`
