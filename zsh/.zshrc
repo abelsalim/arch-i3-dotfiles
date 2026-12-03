@@ -31,4 +31,4 @@ done
 [[ -f /usr/share/fzf/completion.zsh ]] && source /usr/share/fzf/completion.zsh
 
 # PATH
-[[ -d "$HOME/.lmstudio/bin" ]] && path+=("$HOME/.lmstudio/bin")
+if [[ -d "$HOME/.lmstudio/bin" ]]; then path+=("$HOME/.lmstudio/bin"); fi
