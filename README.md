@@ -8,8 +8,8 @@ Cada módulo possui seu próprio `README.md` detalhando arquitetura, dependênci
 
 | Módulo | Caminho de Destino | Descrição | Documentação | 
 | ----- | ----- | ----- | ----- | 
-| **i3wm** | `~/.config/i3/` | Configuração do gerenciador de janelas, `i3blocks` e scripts de status (bateria, rede, clima, Bluetooth) | [`i3/README.md`](./i3/README.md) · [`i3/script/README.md`](./i3/script/README.md) | 
-| **Rofi** | `~/.config/rofi/` | Lançador de aplicações (`type-1`) e applet de mídia (`mpv.sh`) enxutos sem dependências AUR | [`rofi/README.md`](./rofi/README.md) | 
+| **i3wm** | `~/.config/i3/` | Configuração do gerenciador de janelas, `i3blocks`, scripts de status e setup Acer Nitro AN515-54 | [`i3/README.md`](./i3/README.md) · [`i3/script/README.md`](./i3/script/README.md) | 
+| **Rofi** | `~/.config/rofi/` | Lançador de aplicações (`type-1`) e applets de mídia/coolers (`mpv.sh`, `fan.sh`) em paleta Monokai Pro | [`rofi/README.md`](./rofi/README.md) | 
 | **Kitty** | `~/.config/kitty/` | Terminal acelerado por GPU com fonte `JetBrains Mono` e paleta ANSI sincronizada ao Monokai Pro | [`kitty/README.md`](./kitty/README.md) | 
 | **Neovim** | `~/.config/nvim/` | Configuração modular em Lua (Neovim 0.11+) com `lazy.nvim`, Treesitter (`Monokai Extended`), LSP e terminal flutuante | [`nvim/README.md`](./nvim/README.md) | 
 | **Zsh** | `~/` e `~/.zsh/` | Aliases, funções utilitárias, fluxos de trabalho Python/Odoo e `.rgignore` | [`zsh/README.md`](./zsh/README.md) | 
@@ -20,10 +20,10 @@ Cada módulo possui seu próprio `README.md` detalhando arquitetura, dependênci
 
    ```
    sudo pacman -S --needed \
-     i3-wm i3blocks i3lock rofi kitty neovim zsh bat \
+     i3-wm i3blocks i3lock rofi rofi-calc kitty neovim zsh bat \
      git base-devel tree-sitter-cli ripgrep fd fzf \
-     curl tar unzip xclip playerctl bluez-utils \
-     lua-language-server ttf-jetbrains-mono-nerd
+     curl tar unzip xclip playerctl bluez-utils libnotify libnotify \
+     lua-language-server ttf-jetbrains-mono-nerd papirus-icon-theme papirus-icon-theme
    
    
    
@@ -82,6 +82,10 @@ Cada módulo possui seu próprio `README.md` detalhando arquitetura, dependênci
    * **Kitty:** pressione `Ctrl + Shift + F5`
 
    * **Zsh:** execute `source ~/.zshrc` (ou o alias `sz`)
+
+### Setup Específico de Máquina — Acer Nitro AN515-54
+
+Para habilitar o controle dos coolers (`nbfc-linux`), a regra `sudoers` e o remapeamento `udev/hwdb` da tecla física dedicada **NitroSense (`XF86Launch3`)** neste notebook após uma reinstalação, siga os comandos dedicados em [`i3/README.md`](./i3/README.md#4-setup-específico-de-máquina--acer-nitro-an515-54).
 
 ## Licença
 

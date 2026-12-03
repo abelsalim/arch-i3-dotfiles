@@ -45,12 +45,12 @@ Lê a saída de `acpi -b` e retorna duas linhas para o `i3blocks` (texto e códi
 Para atualização no exato milissegundo em que o carregador é conectado ou desconectado, o sistema utiliza a regra `/etc/udev/rules.d/99-battery.rules`:
 
 ```udev
-SUBSYSTEM=="power_supply", ENV{POWER_SUPPLY_ONLINE}=="*", ACTION=="change", RUN+="/usr/bin/pkill -RTMIN+1 -u salim i3blocks"
+SUBSYSTEM=="power_supply", ENV{POWER_SUPPLY_ONLINE}=="*", ACTION=="change", RUN+="/usr/bin/pkill -RTMIN+1 i3blocks"
 ```
 
 * **`SUBSYSTEM=="power_supply"`:** Filtra apenas eventos de bateria e adaptador AC.
 * **`ENV{POWER_SUPPLY_ONLINE}=="*"`:** Dispara exclusivamente quando o cabo de energia é conectado ou desconectado, ignorando oscilações de voltagem ou temperatura da bateria.
-* **`RUN+="/usr/bin/pkill ..."`:** Executa diretamente o binário do sistema para enviar o sinal `RTMIN+1` ao `i3blocks` do usuário `salim`, sem invocar scripts da `/home` com privilégios de `root`.
+* **`RUN+="/usr/bin/pkill ..."`:** Executa diretamente o binário do sistema para enviar o sinal `RTMIN+1` ao `i3blocks` da sessão ativa, sem invocar scripts da `/home` com privilégios de `root`.
 
 #### Como ativar / recarregar a regra do `udev`
 Sempre que criar ou editar `/etc/udev/rules.d/99-battery.rules`, execute os comandos abaixo no terminal para aplicar as alterações sem reiniciar o computador:
