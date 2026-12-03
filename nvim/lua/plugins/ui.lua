@@ -110,7 +110,7 @@ return {
       require("nvim-tree").setup({
         sync_root_with_cwd = true,
         respect_buf_cwd = true,
-        update_focused_file = { enable = true, update_root = true },
+        update_focused_file = { enable = true, update_root = false },
         view = { width = 30, side = "right" },
         on_attach = function(bufnr)
           api.config.mappings.default_on_attach(bufnr)
