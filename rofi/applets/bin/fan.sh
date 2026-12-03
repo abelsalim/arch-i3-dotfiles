@@ -45,6 +45,7 @@ set_fans() {
     else
         sudo -n "$NBFC_BIN" set -f 0 -s "$speed" && sudo -n "$NBFC_BIN" set -f 1 -s "$speed"
     fi
+    sleep 0.5 && pkill -RTMIN+2 i3blocks
     notify-send -u low "❄️ Cooler Acer Nitro" "Perfil aplicado: $label"
 }
 

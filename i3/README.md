@@ -15,6 +15,7 @@ Documentação técnica da estrutura principal do gerenciador de janelas **i3wm*
     ├── battery_notifier.sh
     ├── battery.sh
     ├── bluetooth_bar.sh
+    ├── fans.sh
     ├── network.sh
     ├── README.md
     └── weather.sh
@@ -135,6 +136,7 @@ Estes blocos permanecem ocultos na barra quando inativos para evitar ruído visu
 | **`[battery]`** | `interval=60` + `signal=1` | Executa `script/battery.sh` (integrado ao `battery_notifier.sh` e regra `udev`). |
 | **`[network]`** | `interval=10` | Executa `script/network.sh` para exibir SSID/sinal Wi-Fi, `Wired`, VPN (`🔒`) ou `Disconnected`. |
 | **`[temp]`** | `interval=10` | Lê a temperatura da CPU via `sensors` (`Package id 0` / `Tctl` / `Core 0` / `temp1`), destacando em vermelho (`#FF5555`) a partir de `80°C`. |
+| **`[fans]`** | `interval=10` + `signal=2` | Executa `script/fans.sh` para exibir o percentual atual dos coolers CPU/GPU via `nbfc` (`󰈐 CPU%/GPU%`, destaque em `#E0AF68` acima de `85%`). **Clique esquerdo:** abre `fan.sh`. |
 | **`[cpu_usage]`** | `interval=5` | Calcula o percentual de uso de CPU diretamente de `/proc/stat`. |
 | **`[memory]`** | `interval=5` | Exibe RAM usada em GB e percentual via `free -m` (alerta vermelho acima de `80%`). **Clique esquerdo:** abre `htop` no `kitty`. |
 | **`[disk]`** | `interval=300` | Mostra espaço usado/total e percentual da partição raiz `/` via `df -h`. |
