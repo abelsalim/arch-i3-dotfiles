@@ -144,7 +144,7 @@ bindsym $mod+r mode "resize"
 # 6. APLICATIVOS E MENUS ROFI
 # ==============================================================================
 bindsym $mod+Return  exec $term
-bindsym $mod+Shift+w exec brave-origin-nightly
+bindsym $mod+Shift+w exec firefox
 bindsym $mod+Shift+p exec $term -e yazi
 bindsym $mod+Shift+s exec code
 
