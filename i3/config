@@ -18,8 +18,10 @@ tiling_drag modifier titlebar
 # Autostart padrão XDG (.desktop)
 exec --no-startup-id dex --autostart --environment i3
 
-# Bloqueio de tela automático antes de suspender
-exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
+# Bloqueio de tela (ao suspender, após 10 min ocioso e atalho manual)
+exec --no-startup-id xset s 600 5
+exec --no-startup-id xss-lock --transfer-sleep-lock -- $HOME/.config/i3/script/lock.sh
+bindsym $mod+Shift+x exec --no-startup-id $HOME/.config/i3/script/lock.sh
 
 # Gerenciador de área de transferência e notificações
 exec --no-startup-id greenclip daemon
