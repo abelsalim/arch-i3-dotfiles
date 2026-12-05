@@ -115,7 +115,7 @@ Documentação técnica da estrutura principal do gerenciador de janelas **i3wm*
 ## 2. `i3blocks.conf` — Barra de Status
 
 * **Localização:** `~/.config/i3/i3blocks.conf`
-* **Configuração Global:** Separadores ativos (`separator=true`), largura de `15px` entre blocos e suporte a formatação Pango (`markup=pango`).
+* **Configuração Global:** Separadores ativos (`separator=true`), largura de `11px` entre blocos e suporte a formatação Pango (`markup=pango`).
 * **Fonte da Barra:** `JetBrains Mono, Noto Color Emoji 11` (fundo `#16161E`).
 
 ### Blocos Contextuais (Dinâmicos)
@@ -139,7 +139,7 @@ Estes blocos permanecem ocultos na barra quando inativos para evitar ruído visu
 | **`[fans]`** | `interval=10` + `signal=2` | Executa `script/fans.sh` para exibir o percentual atual dos coolers CPU/GPU via `nbfc` (`󰈐 CPU%/GPU%`, destaque em `#E0AF68` acima de `85%`). **Clique esquerdo:** abre `fan.sh`. |
 | **`[cpu_usage]`** | `interval=5` | Calcula o percentual de uso de CPU diretamente de `/proc/stat`. |
 | **`[memory]`** | `interval=5` | Exibe RAM usada em GB e percentual via `free -m` (alerta vermelho acima de `80%`). **Clique esquerdo:** abre `htop` no `kitty`. |
-| **`[disk]`** | `interval=300` | Mostra espaço usado/total e percentual da partição raiz `/` via `df -h`. |
+| **`[disk]`** | `interval=300` | Mostra espaço usado e percentual da partição raiz `/` (`󰋊`) via `df -h`. |
 | **`[weather]`** | `interval=900` | Executa `script/weather.sh` para exibir ícone e temperatura atual de Torres Vedras (Open-Meteo). |
 | **`[time]`** | `interval=15` | Exibe dia da semana abreviado em português, data e hora (`LC_TIME=pt_PT.UTF-8`). |
 

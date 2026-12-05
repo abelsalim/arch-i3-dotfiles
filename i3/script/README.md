@@ -124,3 +124,13 @@ Consulta a API pública do **Open-Meteo** (sem necessidade de chave de API) para
   * `>= 95` (Trovoada): `⛈️`
   * Outros códigos (Fallback): `🌡️`
 * **Tratamento de Falha Silenciosa (`2>/dev/null || true`):** Caso não haja conexão com a internet ou a requisição `curl -sf` falhe, o script encerra sem saída para ocultar o bloco da barra em vez de exibir mensagens de erro.
+
+---
+
+## 7. `ytmusic.sh`
+* **Status:** Revisado e ativo
+* **Execução:** Acionado pelo atalho `$mod + Shift + y` no `i3` (workspace 9)
+* **Dependências:** `firefox-pwa`, `i3-msg`, `libnotify` (`notify-send`)
+
+### Funcionamento
+Localiza dinamicamente o ULID do YouTube Music via `firefoxpwa profile list` (`grep`), verifica na árvore de janelas (`i3-msg -t get_tree`) se a classe `FFPWA-<SITE_ID>` já está aberta e só dispara `firefoxpwa site launch` caso ainda não exista.

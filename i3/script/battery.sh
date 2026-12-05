@@ -31,7 +31,7 @@ fi
 if [ "$STATUS" = "Discharging" ]; then
     if [ "$BAT" -le 5 ]; then
         COLOR="#ff0000" # Vermelho
-        echo "BAT: $ICON $BAT%"
+        echo "$ICON $BAT%"
         echo "$COLOR"
         exit 33 # Estado URGENT para o i3blocks
     elif [ "$BAT" -le 20 ]; then
@@ -40,6 +40,6 @@ if [ "$STATUS" = "Discharging" ]; then
 fi
 
 # Imprime o ícone, a porcentagem e a cor
-echo "BAT: $ICON $BAT%"
+echo "$ICON $BAT%"
 echo "$COLOR"
 
