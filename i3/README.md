@@ -96,7 +96,7 @@ Documentação técnica da estrutura principal do gerenciador de janelas **i3wm*
 | Atalho | Ação |
 | :--- | :--- |
 | `$mod + Return` | Abre o terminal (`kitty`) |
-| `$mod + Shift + w` | Abre o navegador (`brave-origin-nightly`) |
+| `$mod + Shift + b` | Abre o navegador (`firefox`) |
 | `$mod + Shift + p` | Abre o gerenciador de arquivos `yazi` no terminal |
 | `$mod + Shift + s` | Abre o editor (`code`) |
 | `$mod + d` | Lançador de aplicativos (`rofi -show drun`) |
@@ -104,7 +104,8 @@ Documentação técnica da estrutura principal do gerenciador de janelas **i3wm*
 | `$mod + c` | Calculadora rápida (`rofi -show calc`) |
 | `XF86Launch3` (Tecla NitroSense) | Abre o applet Rofi de controle dos coolers (`~/.config/rofi/applets/bin/fan.sh`) |
 | `$mod + y` | Toca playlist do YouTube Music em modo áudio aleatório via `mpv` |
-| `$mod + Shift + y` | Abre o applet Rofi de controle do `mpv` |
+| `$mod + Shift + y` | Alterna para o workspace 9 e abre/foca o YouTube Music PWA (`ytmusic.sh`) |
+| `$mod + Shift + w` | Alterna para o workspace 8 e abre/foca o WhatsApp Web PWA (`whatsapp.sh`) |
 | `$mod + p` / `.` / `,` | Play-Pause / Próxima / Anterior via `playerctl` |
 | `Print` | Seleciona área da tela e copia para o clipboard (`maim` + `xclip`) |
 | `Shift + Print` | Seleciona área da tela e salva em `~/Pictures/print_YYYYMMDD_HHMMSS.png` |

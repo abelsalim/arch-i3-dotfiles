@@ -134,3 +134,13 @@ Consulta a API pública do **Open-Meteo** (sem necessidade de chave de API) para
 
 ### Funcionamento
 Localiza dinamicamente o ULID do YouTube Music via `firefoxpwa profile list` (`grep`), verifica na árvore de janelas (`i3-msg -t get_tree`) se a classe `FFPWA-<SITE_ID>` já está aberta e só dispara `firefoxpwa site launch` caso ainda não exista.
+
+---
+
+## 8. `whatsapp.sh`
+* **Status:** Revisado e ativo
+* **Execução:** Acionado pelo atalho `$mod + Shift + w` no `i3` (workspace 8)
+* **Dependências:** `firefox-pwa`, `i3-msg`, `libnotify` (`notify-send`)
+
+### Funcionamento
+Localiza dinamicamente o ULID do WhatsApp Web via `firefoxpwa profile list` (`grep`), verifica na árvore de janelas (`i3-msg -t get_tree`) se a classe `FFPWA-<SITE_ID>` já está aberta e só dispara `firefoxpwa site launch` caso ainda não exista.

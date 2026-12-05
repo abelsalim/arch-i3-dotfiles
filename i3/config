@@ -146,7 +146,7 @@ bindsym $mod+r mode "resize"
 # 6. APLICATIVOS E MENUS ROFI
 # ==============================================================================
 bindsym $mod+Return  exec $term
-bindsym $mod+Shift+w exec firefox
+bindsym $mod+Shift+b exec firefox
 bindsym $mod+Shift+p exec $term -e yazi
 bindsym $mod+Shift+s exec code
 
@@ -242,3 +242,7 @@ bindsym XF86AudioPlay exec --no-startup-id playerctl play-pause
 bindsym XF86AudioPause exec --no-startup-id playerctl play-pause
 bindsym XF86AudioPrev exec --no-startup-id playerctl previous
 bindsym XF86AudioNext exec --no-startup-id playerctl next
+
+# WhatsApp Web PWA no workspace 8
+assign [class="FFPWA-01M92E22EH1J619YSJXT5QBNCA"] $ws8
+bindsym $mod+Shift+w workspace number $ws8; exec --no-startup-id $HOME/.config/i3/script/whatsapp.sh
