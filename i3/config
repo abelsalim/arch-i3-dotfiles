@@ -163,7 +163,7 @@ bindsym $mod+c       exec --no-startup-id rofi -show calc -modi calc
 # 7. MÍDIA (MPV / PLAYERCTL) E SCREENSHOTS
 # ==============================================================================
 bindsym $mod+y       exec --no-startup-id mpv --no-video --shuffle 'https://music.youtube.com/playlist?list=PLF7ymCqaAe28&si=OmLNDgZeAfbOZrZr'
-bindsym $mod+Shift+y exec --no-startup-id ~/.config/rofi/applets/bin/mpv.sh
+bindsym $mod+Shift+m exec --no-startup-id ~/.config/rofi/applets/bin/mpv.sh
 
 bindsym $mod+period  exec --no-startup-id playerctl next
 bindsym $mod+comma   exec --no-startup-id playerctl previous
@@ -232,3 +232,7 @@ bar {
 
 # Controle de coolers Acer Nitro (tecla NitroSense remapeada via hwdb para XF86Launch3)
 bindsym XF86Launch3 exec --no-startup-id ~/.config/rofi/applets/bin/fan.sh
+
+# YouTube Music PWA no workspace 9
+assign [class="FFPWA-01M9251MWM3448H22TJK21ZR6R"] $ws9
+bindsym $mod+Shift+y workspace number $ws9; exec --no-startup-id $HOME/.config/i3/script/ytmusic.sh
