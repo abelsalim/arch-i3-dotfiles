@@ -23,7 +23,7 @@ return {
     "nvim-treesitter/nvim-treesitter",
     build = ":TSUpdate",
     config = function()
-      local parsers = { "lua", "vim", "vimdoc", "python", "javascript", "c", "zig", "sql" }
+      local parsers = { "lua", "vim", "vimdoc", "python", "javascript", "c", "zig", "sql", "markdown", "markdown_inline" }
       local ok, configs = pcall(require, "nvim-treesitter.configs")
       if ok then
         configs.setup({

@@ -22,6 +22,7 @@ Configuração modular em Lua para Neovim 0.11+, gerenciada via `lazy.nvim`, com
         ├── editor.lua                    # Telescope, Treesitter, Treesitter-Context, Autopairs e Which-Key
         ├── git.lua                       # Gitsigns com sinais e cores Monokai
         ├── lsp.lua                       # Mason, mason-lspconfig (lua_ls ativo, pyright bloqueado) e nvim-cmp
+        ├── markdown.lua                  # render-markdown.nvim (preview estilo Obsidian no modo Normal)
         ├── surround.lua                  # Manipulação de delimitadores (aspas, parênteses, colchetes, tags)
         ├── tools.lua                     # remote-nvim.nvim para edição remota via SSH/containers
         └── ui.lua                        # Monokai Pro, Nvim-Tree, Bufferline, Lualine, ToggleTerm e Indent-Blankline
@@ -42,6 +43,7 @@ Pressionar `<Space>` e aguardar `300 ms` abre o menu interativo do **Which-Key**
 | `<Space> + ff` | Normal | Buscar arquivos no projeto por nome | `editor.lua` (Telescope) |
 | `<Space> + fg` | Normal | Buscar texto em todos os arquivos (`live_grep`) | `editor.lua` (Telescope) |
 | `<Space> + fz` | Normal | Busca fuzzy dentro do arquivo aberto | `editor.lua` (Telescope) |
+| `<Space> + mp` | Normal | Alternar renderização visual do Markdown (liga/desliga) | `markdown.lua` |
 | `<Space> + c` | Normal / Visual | Comentar ou descomentar linha / bloco selecionado | `keymaps.lua` (Motor nativo) |
 | `<Space> + ya` | Normal | Copiar todo o conteúdo do arquivo para o clipboard | `keymaps.lua` |
 | `<Space> + gs` | Normal | Executar `git status` em terminal flutuante | `keymaps.lua` (ToggleTerm) |
