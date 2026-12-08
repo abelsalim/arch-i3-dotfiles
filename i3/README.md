@@ -95,7 +95,7 @@ Documentação técnica da estrutura principal do gerenciador de janelas **i3wm*
 
 | Atalho | Ação |
 | :--- | :--- |
-| `$mod + Return` | Abre o terminal (`kitty`) |
+| `$mod + Return` | Abre o terminal (`kitty -1`) |
 | `$mod + Shift + b` | Abre o navegador (`firefox`) |
 | `$mod + Shift + p` | Abre o gerenciador de arquivos `yazi` no terminal |
 | `$mod + Shift + s` | Abre o editor (`code`) |

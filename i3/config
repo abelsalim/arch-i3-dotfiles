@@ -2,7 +2,7 @@
 # 1. VARIÁVEIS E CONFIGURAÇÕES GERAIS
 # ==============================================================================
 set $mod Mod4
-set $term kitty
+set $term kitty -1
 set $refresh_blocks pkill -RTMIN+1 i3blocks
 
 font pango:JetBrains Mono 9
@@ -28,7 +28,7 @@ exec --no-startup-id greenclip daemon
 exec --no-startup-id dunst
 
 # Terminal dedicado do Scratchpad
-exec --no-startup-id kitty --class scratchpad
+exec --no-startup-id kitty -1 --class scratchpad
 
 # Wallpaper e compositor (reiniciam de forma limpa no reload)
 exec_always --no-startup-id feh --bg-fill $HOME/Pictures/wallpaper/1.png
