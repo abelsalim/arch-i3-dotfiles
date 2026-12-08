@@ -7,6 +7,7 @@ vim.opt.ignorecase = true
 vim.opt.smartcase = true
 vim.opt.termguicolors = true
 vim.opt.clipboard = "unnamedplus"
+vim.opt.undofile = true
 vim.opt.timeoutlen = 300
 vim.opt.colorcolumn = "88"
 vim.opt.list = true
