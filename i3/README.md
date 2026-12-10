@@ -86,7 +86,7 @@ Documentação técnica da estrutura principal do gerenciador de janelas **i3wm*
 | `$mod + Shift + -` | Envia qualquer janela em foco para o scratchpad |
 | `$mod + -` | Alterna ciclicamente entre todas as janelas ocultas no scratchpad |
 | `$mod + +` | Alterna exclusivamente o terminal dedicado `kitty --class scratchpad` |
-| `$mod + Shift + Space` | Alterna janela entre flutuante (`floating`) e lado a lado (`tiling`) |
+| `$mod + Shift + Space` | Alterna janela entre flutuante (`80% × 85%` centralizada, igual ao scratchpad) e lado a lado (`tiling`) |
 | `$mod + Space` | Alterna o foco entre a camada flutuante e a camada lado a lado |
 | `$mod + r` | Entra no modo de redimensionamento (`resize` com `j/k/l/ç` ou setas) |
 | `$mod + 1..0` | Alterna para o workspace `1` a `10` (`$mod + Shift + 1..0` move a janela) |

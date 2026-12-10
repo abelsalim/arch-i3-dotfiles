@@ -120,7 +120,7 @@ bindsym $mod+minus scratchpad show
 bindsym $mod+plus exec --no-startup-id bash -c '(pgrep -f "[k]itty --class scratchpad" >/dev/null || (kitty --class scratchpad & sleep 0.3)) && i3-msg "[class=scratchpad] scratchpad show"'
 
 # Alternar modo flutuante (floating) vs lado a lado (tiling)
-bindsym $mod+Shift+space floating toggle
+bindsym $mod+Shift+space floating toggle; [floating con_id="__focused__"] resize set 80 ppt 85 ppt, move position center
 bindsym $mod+space focus mode_toggle
 
 # Modo de redimensionamento
