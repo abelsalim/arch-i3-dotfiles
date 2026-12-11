@@ -177,7 +177,21 @@ Passos fora dos dotfiles (`/etc` e serviços do sistema) necessários para reati
    sudo systemctl enable --now nbfc_service
    ```
 
-2. **Liberar `nbfc set` sem senha no `sudoers` (para o applet Rofi):**
+2. **Aguardar o sensor térmico `coretemp` antes de iniciar o `nbfc_service` (evita falso `[FAILED]` no boot):**
+
+   ```bash
+   sudo mkdir -p /etc/systemd/system/nbfc_service.service.d
+   sudo tee /etc/systemd/system/nbfc_service.service.d/wait-coretemp.conf > /dev/null << 'EOF'
+   [Unit]
+   After=systemd-modules-load.service
+
+   [Service]
+   ExecStartPre=/usr/bin/bash -c 'modprobe -q coretemp; for i in {1..30}; do grep -ql "coretemp" /sys/class/hwmon/*/name 2>/dev/null && exit 0; sleep 0.1; done'
+   EOF
+   sudo systemctl daemon-reload
+   ```
+
+3. **Liberar `nbfc set` sem senha no `sudoers` (para o applet Rofi):**
 
    ```bash
    echo "$USER ALL=(root) NOPASSWD: $(command -v nbfc) set *" | sudo tee /etc/sudoers.d/nbfc-fan > /dev/null
@@ -185,7 +199,7 @@ Passos fora dos dotfiles (`/etc` e serviços do sistema) necessários para reati
    sudo visudo -cf /etc/sudoers.d/nbfc-fan
    ```
 
-3. **Remapear o scancode `0xf5` da tecla NitroSense para `prog3` (`XF86Launch3` no X11):**
+4. **Remapear o scancode `0xf5` da tecla NitroSense para `prog3` (`XF86Launch3` no X11):**
 
    *(No AN515-54, a tecla "N" envia `MSC_SCAN f5` / `KEY_PRESENTATION` código evdev `425`, invisível para o X11 até ser remapeada pelo `hwdb`)*
 
@@ -198,7 +212,7 @@ Passos fora dos dotfiles (`/etc` e serviços do sistema) necessários para reati
    sudo systemd-hwdb update && sudo udevadm trigger --subsystem-match=input
    ```
 
-4. **Validar o mapeamento e o serviço após aplicar:**
+5. **Validar o mapeamento e o serviço após aplicar:**
 
    ```bash
    xmodmap -pke | grep -w 210 && nbfc status -a && i3-msg reload
