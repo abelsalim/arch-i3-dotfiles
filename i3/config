@@ -71,7 +71,7 @@ client.urgent           #FF0000 #FF0000 #FFFFFF #FF0000 #FF0000
 # Regras específicas de janelas
 for_window [class="(?i)^rofi$"] border pixel 0
 for_window [title="Yazi: .*"] floating enable
-for_window [floating class="^(?i)(?!rofi|scratchpad|kitty).*"] resize set 800 600, move position center
+for_window [floating class="^(?i)(?!rofi).*"] resize set 80 ppt 85 ppt, move position center
 for_window [class="scratchpad"] floating enable, resize set 80 ppt 85 ppt, move position center, move scratchpad
 
 # ==============================================================================
@@ -115,9 +115,9 @@ bindsym $mod+e layout toggle split
 bindsym $mod+a focus parent
 
 # Scratchpad (gaveta flutuante sob demanda)
-bindsym $mod+Shift+minus move scratchpad
-bindsym $mod+minus scratchpad show
-bindsym $mod+plus exec --no-startup-id bash -c '(pgrep -f "[k]itty --class scratchpad" >/dev/null || (kitty --class scratchpad & sleep 0.3)) && i3-msg "[class=scratchpad] scratchpad show"'
+bindsym $mod+Shift+minus resize set 80 ppt 85 ppt, move position center, move scratchpad
+bindsym $mod+minus scratchpad show; [floating con_id="__focused__"] resize set 80 ppt 85 ppt, move position center
+bindsym $mod+plus exec --no-startup-id bash -c '(pgrep -f "[k]itty.*--class scratchpad" >/dev/null || (kitty --class scratchpad & sleep 0.3)) && i3-msg "[class=scratchpad] scratchpad show, resize set 80 ppt 85 ppt, move position center"'
 
 # Alternar modo flutuante (floating) vs lado a lado (tiling)
 bindsym $mod+Shift+space floating toggle; [floating con_id="__focused__"] resize set 80 ppt 85 ppt, move position center

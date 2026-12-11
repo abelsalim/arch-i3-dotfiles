@@ -65,7 +65,7 @@ Documentação técnica da estrutura principal do gerenciador de janelas **i3wm*
 * **Regras Específicas (`for_window`):**
   * `rofi`: Remove bordas (`border pixel 0`).
   * `Yazi: .*`: Abre em modo flutuante automaticamente.
-  * Janelas flutuantes gerais (exceto `rofi`, `scratchpad` e `kitty`): Redimensiona para `800x600` e centraliza na tela.
+  * Janelas flutuantes gerais (exceto `rofi`): Redimensiona para `80% × 85%` da tela (`80 ppt 85 ppt`) e centraliza.
   * `scratchpad`: Abre em modo flutuante com `80% × 85%` da tela (`80 ppt 85 ppt`), centralizado e enviado para o scratchpad.
 
 ### Mapa de Atalhos (Keybindings)
@@ -83,8 +83,8 @@ Documentação técnica da estrutura principal do gerenciador de janelas **i3wm*
 | `$mod + h` / `$mod + v` | Divide o container na horizontal / vertical |
 | `$mod + f` | Alterna modo tela cheia (`fullscreen`) |
 | `$mod + s / w / e` | Alterna layout: `stacking` / `tabbed` / `toggle split` |
-| `$mod + Shift + -` | Envia qualquer janela em foco para o scratchpad |
-| `$mod + -` | Alterna ciclicamente entre todas as janelas ocultas no scratchpad |
+| `$mod + Shift + -` | Redimensiona a janela em foco para `80% × 85%` centralizada e envia para o scratchpad |
+| `$mod + -` | Alterna ciclicamente entre as janelas ocultas no scratchpad (`80% × 85%` centralizada) |
 | `$mod + +` | Alterna exclusivamente o terminal dedicado `kitty --class scratchpad` |
 | `$mod + Shift + Space` | Alterna janela entre flutuante (`80% × 85%` centralizada, igual ao scratchpad) e lado a lado (`tiling`) |
 | `$mod + Space` | Alterna o foco entre a camada flutuante e a camada lado a lado |
