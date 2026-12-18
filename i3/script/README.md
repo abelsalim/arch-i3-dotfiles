@@ -12,6 +12,9 @@ Documentação técnica detalhada dos scripts auxiliares armazenados em `~/.conf
 4. [`fans.sh`](#4-fanssh) — Rotação atual dos coolers CPU/GPU (Acer Nitro / NBFC)
 5. [`network.sh`](#5-networksh) — Status de conectividade, sinal Wi-Fi e ações de rede
 6. [`weather.sh`](#6-weathersh) — Clima e temperatura local (Torres Vedras)
+7. [`ytmusic.sh`](#7-ytmusicsh) — Lançamento/foco do YouTube Music PWA (workspace 9)
+8. [`whatsapp.sh`](#8-whatsappsh) — Lançamento/foco do WhatsApp Web PWA (workspace 8)
+9. [`scratchpad.sh`](#9-scratchpadsh) — Alternância e lançamento sob demanda do terminal scratchpad
 
 ---
 
@@ -144,3 +147,13 @@ Localiza dinamicamente o ULID do YouTube Music via `firefoxpwa profile list` (`g
 
 ### Funcionamento
 Localiza dinamicamente o ULID do WhatsApp Web via `firefoxpwa profile list` (`grep`), verifica na árvore de janelas (`i3-msg -t get_tree`) se a classe `FFPWA-<SITE_ID>` já está aberta e só dispara `firefoxpwa site launch` caso ainda não exista.
+
+---
+
+## 9. `scratchpad.sh`
+* **Status:** Revisado e ativo
+* **Execução:** Acionado pelo atalho `$mod + +` no `i3`
+* **Dependências:** `kitty`, `i3-msg`
+
+### Funcionamento
+Verifica na árvore de janelas (`i3-msg -t get_tree`) se já existe uma janela com `class="scratchpad"`. Caso não exista, abre uma nova janela em modo instância única (`kitty -1 --class scratchpad`), aguarda o registro pelo `i3` e executa `scratchpad show` padronizado em `80 ppt 85 ppt` centralizado.

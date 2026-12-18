@@ -18,6 +18,7 @@ Documentação técnica da estrutura principal do gerenciador de janelas **i3wm*
     ├── fans.sh
     ├── network.sh
     ├── README.md
+    ├── scratchpad.sh
     └── weather.sh
 ```
 
@@ -85,7 +86,7 @@ Documentação técnica da estrutura principal do gerenciador de janelas **i3wm*
 | `$mod + s / w / e` | Alterna layout: `stacking` / `tabbed` / `toggle split` |
 | `$mod + Shift + -` | Redimensiona a janela em foco para `80% × 85%` centralizada e envia para o scratchpad |
 | `$mod + -` | Alterna ciclicamente entre as janelas ocultas no scratchpad (`80% × 85%` centralizada) |
-| `$mod + +` | Alterna exclusivamente o terminal dedicado `kitty --class scratchpad` |
+| `$mod + +` | Alterna exclusivamente o terminal dedicado `kitty -1 --class scratchpad` (`script/scratchpad.sh`) |
 | `$mod + Shift + Space` | Alterna janela entre flutuante (`80% × 85%` centralizada, igual ao scratchpad) e lado a lado (`tiling`) |
 | `$mod + Space` | Alterna o foco entre a camada flutuante e a camada lado a lado |
 | `$mod + r` | Entra no modo de redimensionamento (`resize` com `j/k/l/ç` ou setas) |
