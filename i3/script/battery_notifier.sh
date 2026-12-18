@@ -1,6 +1,7 @@
 #!/bin/bash
 
-# Configurações de alerta (porcentagem)
+# Configurações de alerta e proteção (porcentagem)
+HIBERNATE_LEVEL=5
 CRITICAL=10
 LOW=20
 FULL=98
@@ -12,8 +13,8 @@ PREV_STATUS=""
 while true; do
     # Lê o acpi apenas uma vez por ciclo
     ACPI_OUT=$(acpi -b)
-    
-    # Corrige o regex para aceitar todos os dígitos (0 a 9)
+
+    # Extrai a porcentagem (0 a 100)
     BAT=$(echo "$ACPI_OUT" | grep -P -o '[0-9]+(?=%)' | head -n 1)
 
     # Verifica o status atual (Charging, Discharging ou Full)
@@ -30,10 +31,16 @@ while true; do
         # 1. Atualiza o bloco de bateria no i3blocks via sinal RTMIN+1
         pkill -RTMIN+1 i3blocks
 
-        # 2. Emite notificações apenas se houver mudança real de porcentagem
+        # 2. Emite notificações e executa proteção apenas com mudança real de porcentagem
         if [ -n "$BAT" ] && [ "$BAT" != "$PREV_BAT" ]; then
             if [ "$STATUS" = "Discharging" ]; then
-                if [ "$BAT" -le "$CRITICAL" ]; then
+                if [ "$BAT" -le "$HIBERNATE_LEVEL" ]; then
+                    notify-send -u critical "💤 Hibernando em 30s" "Bateria em $BAT%. Conecte o carregador para cancelar."
+                    sleep 30
+                    if acpi -b | grep -q "Discharging"; then
+                        systemctl hibernate || systemctl suspend
+                    fi
+                elif [ "$BAT" -le "$CRITICAL" ]; then
                     notify-send -u critical "🔋 BATERIA CRÍTICA!" "Rápido, conecte o carregador! ($BAT%)"
                 elif [ "$BAT" -le "$LOW" ]; then
                     notify-send -u normal "⚠️ Bateria Baixa" "Sua bateria está em $BAT%. Considere carregar."

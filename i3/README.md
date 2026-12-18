@@ -35,6 +35,7 @@ Documentação técnica da estrutura principal do gerenciador de janelas **i3wm*
    * [Blocos de Hardware, Telemetria e Clima](#blocos-de-hardware-telemetria-e-clima)
 3. [Manutenção e Recarregamento](#3-manutenção-e-recarregamento)
 4. [Setup Específico de Máquina — Acer Nitro AN515-54](#4-setup-específico-de-máquina--acer-nitro-an515-54)
+5. [Hibernação Automática (Configuração de Sistema)](#5-hibernação-automática-configuração-de-sistema)
 
 ---
 
@@ -220,3 +221,74 @@ Passos fora dos dotfiles (`/etc` e serviços do sistema) necessários para reati
    ```
 
    *(Saída esperada: `keycode 210 = XF86Launch3 NoSymbol XF86Launch3` e leitura ativa das temperaturas/ventoinhas).*
+
+---
+
+## 5. Hibernação Automática (Configuração de Sistema)
+
+O script `script/battery_notifier.sh` aciona `systemctl hibernate` automaticamente quando a bateria atinge **`<= 5%`** em descarga (após aviso crítico de 30 segundos para cancelar ao conectar o carregador). Para que a hibernação em disco funcione no Arch Linux, é necessário configurar o `swapfile` e os parâmetros de retomada no bootloader fora deste repositório.
+
+> **Atenção antes de replicar em outra máquina:**
+> - **Nunca copie `UUID` ou `resume_offset` de outro computador:** esses valores são únicos por partição e por alocação física do arquivo. Sempre calcule na própria máquina; se apagar e recriar o `/swapfile`, o `resume_offset` muda e precisa ser atualizado no bootloader.
+> - **Tamanho do `/swapfile`:** crie um arquivo com tamanho **igual ou superior à memória RAM instalada** (ex.: `16 GiB` para sistemas com `16 GiB` de RAM) para evitar falhas ao hibernar com aplicações pesadas abertas.
+> - **Sistema de arquivos (`ext4` vs `btrfs`):** identifique o filesystem da raiz antes de criar o swap (`findmnt -no FSTYPE /`) e execute **apenas** o bloco correspondente ao seu formato.
+> - **Initramfs (`mkinitcpio`):** o `/etc/mkinitcpio.conf` precisa conter o hook `systemd` (suporte nativo a retomada) ou o hook `resume` em `HOOKS=(...)`.
+> - **Dual-boot:** evite montar partições em comum entre sistemas operacionais enquanto o Arch estiver hibernado (ou mantenha os sistemas em discos isolados) para prevenir corrupção de dados.
+> - **Fallback seguro:** caso a hibernação não esteja habilitada no kernel, o `battery_notifier.sh` recorre automaticamente a `systemctl suspend`.
+
+### Passo a passo para habilitar em uma nova máquina
+
+1. **Verificar filesystem, swap atual, `mkinitcpio` e bootloader:**
+
+   ```bash
+   findmnt -no FSTYPE,UUID,AVAIL /
+   swapon --show && free -h
+   grep '^HOOKS=' /etc/mkinitcpio.conf
+   ls -d /etc/default/grub /boot/loader/entries 2>/dev/null
+   ```
+
+2. **Criar o `/swapfile` (ajuste `16384` / `16g` conforme sua RAM) e calcular `resume` + `resume_offset`:**
+
+   **Para `ext4`:**
+   ```bash
+   sudo swapoff /swapfile 2>/dev/null || true
+   sudo dd if=/dev/zero of=/swapfile bs=1M count=16384 status=progress
+   sudo chmod 0600 /swapfile
+   sudo mkswap /swapfile
+   sudo swapon /swapfile
+
+   echo "resume=UUID=$(findmnt -no UUID -T /swapfile) resume_offset=$(sudo filefrag -v /swapfile | awk '$1=="0:" {gsub(/\.\./,"",$4); print $4}')"
+   ```
+
+   **Para `btrfs`:**
+   ```bash
+   sudo swapoff /swapfile 2>/dev/null || true
+   sudo rm -f /swapfile
+   sudo btrfs filesystem mkswapfile --size 16g --uuid clear /swapfile
+   sudo swapon /swapfile
+
+   echo "resume=UUID=$(findmnt -no UUID -T /swapfile) resume_offset=$(sudo btrfs inspect-internal map-swapfile -r /swapfile)"
+   ```
+
+   Confirme que o `/etc/fstab` monta o arquivo pelo caminho (adicione se não existir):
+   ```text
+   /swapfile none swap defaults 0 0
+   ```
+
+3. **Aplicar os parâmetros calculados no bootloader:**
+
+   - **GRUB (`/etc/default/grub`):** adicione `resume=UUID=<SEU_UUID> resume_offset=<SEU_OFFSET>` em `GRUB_CMDLINE_LINUX_DEFAULT`, salve e regenere:
+     ```bash
+     sudo grub-mkconfig -o /boot/grub/grub.cfg
+     ```
+   - **systemd-boot (`/boot/loader/entries/*.conf`):** adicione `resume=UUID=<SEU_UUID> resume_offset=<SEU_OFFSET>` ao final da linha `options` da entrada principal.
+
+4. **Reiniciar e validar:**
+
+   ```bash
+   # Após o reboot, confirme que ambos os parâmetros foram carregados pelo kernel
+   grep -oE 'resume[^ ]*' /proc/cmdline && swapon --show
+
+   # Teste manual de hibernação (salve arquivos abertos antes)
+   systemctl hibernate
+   ```

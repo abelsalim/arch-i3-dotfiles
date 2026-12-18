@@ -28,6 +28,7 @@ Monitora o nível e o estado de carga da bateria em ciclos de **15 segundos**:
 * Armazena o estado anterior (`PREV_BAT` e `PREV_STATUS`) para evitar processamento redundante.
 * Dispara `pkill -RTMIN+1 i3blocks` sempre que a porcentagem ou o status de carregamento muda.
 * Emite notificações via `notify-send` apenas quando há mudança real de porcentagem (evitando alertas repetidos ao plugar/desplugar o carregador):
+  * **Hibernação automática (`<= 5%` descarregando):** Emite alerta crítico com 30s para conectar o carregador; permanecendo em `Discharging`, executa `systemctl hibernate` (com fallback para `systemctl suspend`).
   * **Crítico (`<= 10%` descarregando):** Urgência `critical`.
   * **Baixo (`<= 20%` descarregando):** Urgência `normal`.
   * **Cheio (`>= 98%` carregando):** Urgência `low`.
